@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?page title="Formulir Pengajuan Kredit"?>
+<zk>
+    <style>
+        .form-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 16px;
+        }
+        .field-hint {
+        font-size: 11px;
+        color: #888;
+        margin-top: 2px;
+        }
+        .btn-submit {
+        background-color: #534AB7;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 0;
+        width: 100%;
+        font-size: 14px;
+        cursor: pointer;
+        }
+    </style>
+
+    <window title="Formulir Pengajuan Kredit" border="normal"
+            width="440px" style="margin: 20px auto;">
+
+        <vlayout spacing="10px" style="padding: 16px;">
+
+            <!-- Judul -->
+            <label value="Formulir pengajuan kredit" sclass="form-title" />
+
+            <!-- Nama Lengkap -->
+            <vlayout spacing="2px">
+                <label value="Nama lengkap" />
+                <textbox id="txtNama" width="100%" placeholder="Masukkan nama lengkap"
+                         value="John Doe" />
+            </vlayout>
+
+            <!-- Nomor Telepon -->
+            <vlayout spacing="2px">
+                <label value="Nomor telepon" />
+                <textbox id="txtTelepon" width="100%" placeholder="08xxxxxxxxxx"
+                         value="0812345678" />
+            </vlayout>
+
+            <!-- Penghasilan Bulanan -->
+            <vlayout spacing="2px">
+                <label value="Penghasilan bulanan (Rp)" />
+                <intbox id="intPenghasilan" width="100%"
+                        value="10000000" />
+                <label value="Digunakan untuk kapasitas bayar dan skor pendapatan."
+                       sclass="field-hint" />
+            </vlayout>
+
+            <!-- Total Cicilan dan Utang -->
+            <vlayout spacing="2px">
+                <label value="Total cicilan &amp; utang bulanan saat ini (Rp)" />
+                <intbox id="intCicilan" width="100%" value="0" />
+                <label value="Untuk menghitung rasio utang terhadap penghasilan."
+                       sclass="field-hint" />
+            </vlayout>
+
+            <!-- Plafon yang Diajukan -->
+            <vlayout spacing="2px">
+                <label value="Plafon yang diajukan (Rp)" />
+                <intbox id="intPlafon" width="100%" value="500000" />
+            </vlayout>
+
+            <!-- Tujuan Pinjaman -->
+            <vlayout spacing="2px">
+                <label value="Tujuan pinjaman" />
+                <listbox id="lstTujuan" width="100%" mold="select">
+                    <listitem label="Modal kerja" selected="true" />
+                    <listitem label="Konsumtif" />
+                    <listitem label="Renovasi rumah" />
+                    <listitem label="Pendidikan" />
+                    <listitem label="Kesehatan" />
+                    <listitem label="Lainnya" />
+                </listbox>
+            </vlayout>
+
+            <!-- Riwayat Pembayaran -->
+            <vlayout spacing="2px">
+                <label value="Riwayat pembayaran (kartu/kredit lain)" />
+                <listbox id="lstRiwayat" width="100%" mold="select">
+                    <listitem label="Baik — tidak pernah telat" selected="true" />
+                    <listitem label="Cukup baik — pernah telat 1–2x" />
+                    <listitem label="Kurang baik — sering telat" />
+                    <listitem label="Belum punya riwayat" />
+                </listbox>
+            </vlayout>
+
+            <!-- Tombol Submit -->
+            <button id="btnLanjut" label="Lanjut verifikasi dokumen"
+                    width="100%"
+                    style="background-color:#534AB7; color:white; border:none;
+                           border-radius:6px; padding:10px 0; font-size:14px;"
+                    href="daftar_pengajuan.zul" />
+
+        </vlayout>
+    </window>
+
+    <script type="text/javascript">
+        function handleSubmit() {
+        var nama = document.getElementById('txtNama');
+        var telepon = document.getElementById('txtTelepon');
+        alert('Formulir berhasil dikirim! Melanjutkan ke verifikasi dokumen.');
+        }
+    </script>
+
+</zk>
